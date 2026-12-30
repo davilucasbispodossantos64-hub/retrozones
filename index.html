@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroZone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h2>🎮 RetroZone</h2>
+  <span>SUA CENTRAL RETRO</span>
+</header>
+
+<main>
+  <h1>Escolha seu console.</h1>
+  <p>Sua coleção retrô em um só lugar.</p>
+
+  <section id="consoles">
+    <button data-console="PSP">PSP</button>
+    <button data-console="PS1">PlayStation 1</button>
+    <button data-console="PS2">PlayStation 2</button>
+    <button data-console="Nintendo 64">Nintendo 64</button>
+  </section>
+
+  <section class="feature">
+    <h2 id="console-title">PlayStation Portable</h2>
+    <p id="console-desc">Sua coleção de PSP organizada.</p>
+    <button id="open-emulator">Abrir PPSSPP</button>
+    <button id="add-game">Adicionar jogo</button>
+  </section>
+
+  <h2>Meus jogos</h2>
+  <div id="games">Nenhum jogo adicionado.</div>
+  <input type="file" id="game-file" hidden>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
