@@ -1,40 +1,270 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RetroZone</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf3ff">
+<title>RetroZone — Sua central de jogos retrô</title>
+<style>
+:root{--blue:#0878f9;--ink:#14213d;--muted:#6d7890;--line:#dbe5f7}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7faff,#e9f0ff);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{height:78px;display:flex;align-items:center;gap:26px;padding:12px 22px;background:#ffffffd9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{width:270px;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;white-space:nowrap}
+.brand .pad{font-size:34px}
+.brand b{color:var(--blue)}
+.brand small{display:block;font-size:11px;color:#65728c}
+.search{height:46px;flex:1;max-width:820px;border:1px solid #d6e0f4;border-radius:28px;background:#fff;padding:0 20px;outline:none}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:16px;padding:14px;max-width:1700px;margin:auto;min-height:calc(100vh - 126px)}
+.left{background:#ffffffa8;border:1px solid #e1e9f7;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.nav{border:0;background:transparent;color:#23324e;text-align:left;border-radius:13px;padding:14px 15px;font-weight:750;font-size:15px;display:flex;align-items:center;gap:13px}
+.nav span{font-size:20px;width:24px;text-align:center}
+.nav.active,.nav:hover{background:linear-gradient(110deg,#0878f9,#3ca4ff);color:white}
+.promo{margin-top:auto;min-height:210px;border-radius:17px;padding:22px 14px;background:radial-gradient(circle at 70% 15%,#0754ae,#061a48 70%);color:white;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.promo .big{font-size:62px}
+.promo strong{font-size:20px}
+.promo em{font-style:normal;color:#64b8ff}
+main{min-width:0}
+.hero{height:350px;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 76% 30%,#126bd0,#07336d 30%,#04132e 72%);color:white;padding:34px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03112c 0%,#03112cdd 34%,transparent 72%)}
+.hero-copy{position:relative;z-index:1;max-width:48%}
+.hero-kicker{font-size:12px;letter-spacing:2px;color:#8ccaff;font-weight:850}
+.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.02;margin:12px 0 8px}
+.hero p{font-size:17px;line-height:1.45;color:#d8e9ff;margin:0 0 20px}
+.hero-art{position:absolute;right:2%;top:4%;height:92%;width:55%;display:flex;align-items:center;justify-content:center}
+.hero-art img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 20px #0008)}
+.hero-art .fallback{font-size:clamp(100px,16vw,190px)}
+.primary{border:0;border-radius:28px;background:linear-gradient(110deg,#0878f9,#168cff);color:#fff;padding:13px 24px;font-weight:800}
+.dots{position:absolute;bottom:15px;left:50%;display:flex;gap:9px}
+.dots i{height:9px;width:9px;border-radius:50%;background:#ffffff8c}
+.dots i:first-child{background:#168cff;width:20px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
+.section-head h2{font-size:21px;margin:0;border-left:5px solid var(--blue);padding-left:12px}
+.linkbtn{border:0;background:none;color:#0878d9;font-weight:800}
+.games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.game{border:1px solid #dce5f5;background:#fff;border-radius:13px;overflow:hidden;min-width:0}
+.cover{height:145px;display:grid;place-items:center;background:linear-gradient(145deg,#dceaff,#9db8e9)}
+.cover .symbol{font-size:56px}
+.game strong{display:block;font-size:12px;line-height:1.25;padding:10px;min-height:48px}
+.right{display:flex;flex-direction:column;gap:8px}
+.console{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1px solid #d9e3f5;background:#ffffffc9;border-radius:13px;padding:8px 10px;color:#24324e;font-weight:800;min-height:58px}
+.console:hover,.console.active{background:linear-gradient(110deg,#0878f9,#188aff);color:white;border-color:#1688ff}
+.console img{width:58px;height:42px;object-fit:contain;mix-blend-mode:multiply}
+.console .cemoji{font-size:30px;width:58px;text-align:center}
+.favorites{margin-top:5px;background:#ffffffb8;border:1px solid var(--line);border-radius:15px;padding:13px}
+.favorites h3{margin:0 0 12px;font-size:17px}
+.favrow{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:750}
+.favcover{width:65px;height:75px;border-radius:8px;background:linear-gradient(145deg,#123d79,#efb23a);display:grid;place-items:center;font-size:30px}
+.library{display:none;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.library.show{display:block}
+.library-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.library h2{margin:0}
+.filepick input{display:none}
+.gamefile{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f1f5fd;padding:12px;border-radius:10px;margin-top:9px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.launch{border:0;background:#14213d;color:white;border-radius:9px;padding:9px 12px;font-weight:750}
+.bottom{height:48px;background:#ffffffd9;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#34435e;font-size:13px;font-weight:650}
+.online{color:#20ad55}
+@media(max-width:1120px){
+.shell{grid-template-columns:205px minmax(0,1fr)}
+.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr)}
+.favorites{grid-column:1/-1}
+.games{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:650px){
+.top{height:auto;flex-wrap:wrap;gap:10px;padding:12px}
+.brand{width:100%;font-size:23px}
+.search{flex-basis:100%;max-width:none}
+.shell{display:flex;flex-direction:column;padding:9px}
+.left{display:flex;flex-direction:row;flex-wrap:wrap;padding:7px;gap:4px}
+.nav{font-size:12px;padding:9px}
+.nav span{font-size:16px;width:auto}
+.promo{display:none}
+.hero{height:250px;padding:20px}
+.hero-copy{max-width:62%}
+.hero h1{font-size:30px}
+.hero p{font-size:13px}
+.hero-art{right:-4%;width:48%}
+.hero-art .fallback{font-size:100px}
+.games{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cover{height:125px}
+.right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.console{font-size:12px;min-height:52px}
+.console img{width:38px;height:34px}
+.console .cemoji{width:38px;font-size:23px}
+.bottom{font-size:11px;padding:0 10px}
+}
+</style>
 </head>
 <body>
-<header>
-  <h2>🎮 RetroZone</h2>
-  <span>SUA CENTRAL RETRO</span>
+
+<header class="top">
+<div class="brand"><span class="pad">🎮</span><div>Retro<b>Zone</b><small>Sua central de jogos retrô</small></div></div>
+<input class="search" id="search" placeholder="⌕ Pesquisar jogos..." aria-label="Pesquisar jogos">
 </header>
 
+<div class="shell">
+<aside class="left">
+<button class="nav active" onclick="goHome(this)"><span>⌂</span>Início</button>
+<button class="nav" onclick="openLibrary(this)"><span>▦</span>Biblioteca</button>
+<button class="nav" onclick="openLibrary(this)"><span>♥</span>Favoritos</button>
+<button class="nav" onclick="openLibrary(this)"><span>◷</span>Recentes</button>
+<button class="nav" onclick="alert('Configurações em breve!')"><span>⚙</span>Configurações</button>
+<button class="nav" onclick="alert('RetroZone — sua central de jogos retrô.')"><span>ⓘ</span>Sobre</button>
+<div class="promo"><div class="big">🎮</div><strong>Reviva os <em>melhores jogos!</em></strong></div>
+</aside>
+
 <main>
-  <h1>Escolha seu console.</h1>
-  <p>Sua coleção retrô em um só lugar.</p>
+<section class="hero">
+<div class="hero-copy">
+<div class="hero-kicker">SUA CENTRAL DE JOGOS RETRÔ</div>
+<h1 id="heroName">PlayStation 1</h1>
+<p id="heroDesc">Uma lenda dos games, agora no RetroZone!</p>
+<button class="primary" onclick="openLibrary()">▶ Ver Jogos</button>
+</div>
+<div class="hero-art" id="heroArt"><div class="fallback">🎮</div></div>
+<div class="dots"><i></i><i></i><i></i><i></i></div>
+</section>
 
-  <section id="consoles">
-    <button data-console="PSP">PSP</button>
-    <button data-console="PS1">PlayStation 1</button>
-    <button data-console="PS2">PlayStation 2</button>
-    <button data-console="Nintendo 64">Nintendo 64</button>
-  </section>
+<div class="section-head"><h2>Jogos em Destaque</h2><button class="linkbtn" onclick="openLibrary()">Ver todos →</button></div>
+<div class="games" id="featured"></div>
 
-  <section class="feature">
-    <h2 id="console-title">PlayStation Portable</h2>
-    <p id="console-desc">Sua coleção de PSP organizada.</p>
-    <button id="open-emulator">Abrir PPSSPP</button>
-    <button id="add-game">Adicionar jogo</button>
-  </section>
-
-  <h2>Meus jogos</h2>
-  <div id="games">Nenhum jogo adicionado.</div>
-  <input type="file" id="game-file" hidden>
+<section class="library" id="library">
+<div class="library-top">
+<div><h2 id="libraryTitle">Minha biblioteca — PS1</h2>
+<p class="muted">Adicione arquivos de jogos que você possui.</p></div>
+<label class="filepick">
+<input id="gameFile" type="file" accept=".iso,.cso,.pbp,.chd,.bin,.cue,.zip">
+<button class="primary" type="button">＋ Adicionar jogo</button>
+</label>
+</div>
+<div id="gameList"><p class="muted">Nenhum jogo adicionado ainda.</p></div>
+<p class="muted">O RetroZone organiza sua biblioteca. A execução depende de um emulador compatível instalado no aparelho.</p>
+</section>
 </main>
 
-<script src="app.js"></script>
+<aside class="right" id="consoleList"></aside>
+</div>
+
+<footer class="bottom">
+<div><span class="online">● Online</span> │ RetroZone v1.0.0</div>
+<div>🎮 Selecionar　 ← Voltar　 ☰ Menu　 ⛶ Tela Cheia</div>
+</footer>
+
+<script>
+const consoles=[
+{id:'PS1',name:'PlayStation 1',emoji:'🕹️',desc:'Uma lenda dos games, agora no RetroZone!',image:'https://upload.wikimedia.org/wikipedia/commons/9/95/PlayStation-SCPH-1000-with-Controller.jpg'},
+{id:'PS2',name:'PlayStation 2',emoji:'🎮',desc:'Uma geração inteira de clássicos para reviver.',image:'https://upload.wikimedia.org/wikipedia/commons/1/1f/PS2-Versions.jpg'},
+{id:'PS3',name:'PlayStation 3',emoji:'🎮',desc:'Grandes aventuras em alta definição.',image:'https://upload.wikimedia.org/wikipedia/commons/4/4e/PlayStation_3.png'},
+{id:'PS4',name:'PlayStation 4',emoji:'🎮',desc:'Explore uma biblioteca cheia de aventuras.',image:'https://upload.wikimedia.org/wikipedia/commons/4/4e/PS4-Console-wDS4.jpg'},
+{id:'PS5',name:'PlayStation 5',emoji:'🎮',desc:'Uma nova geração de experiências.',image:'https://upload.wikimedia.org/wikipedia/commons/7/77/PlayStation_5_and_DualSense_with_transparent_background.png'},
+{id:'PSP',name:'PSP',emoji:'📟',desc:'Seus jogos portáteis favoritos no RetroZone.',image:'https://upload.wikimedia.org/wikipedia/commons/4/46/PSP-1000.jpg'},
+{id:'N64',name:'Nintendo 64',emoji:'🕹️',desc:'Clássicos 3D que marcaram época.',image:'https://upload.wikimedia.org/wikipedia/commons/0/02/N64-Console-Set.png'},
+{id:'NDS',name:'Nintendo DS',emoji:'📟',desc:'Diversão portátil com duas telas.',image:'https://upload.wikimedia.org/wikipedia/commons/5/5c/Nintendo-DS-Fat-Blue.jpg'}
+];
+
+const featured=[
+{name:'Grand Theft Auto',sub:'San Andreas',emoji:'🚘',color:'linear-gradient(145deg,#e8aa43,#183b58)'},
+{name:'Crash Bandicoot',sub:'',emoji:'🦊',color:'linear-gradient(145deg,#ffbd43,#d75a23)'},
+{name:'Final Fantasy VII',sub:'',emoji:'⚔️',color:'linear-gradient(145deg,#a9d8ed,#244e70)'},
+{name:'Metal Gear Solid',sub:'',emoji:'🥷',color:'linear-gradient(145deg,#b8c8d7,#25384d)'},
+{name:'Resident Evil 2',sub:'',emoji:'🧟',color:'linear-gradient(145deg,#263a55,#9b2635)'},
+{name:'Tekken 3',sub:'',emoji:'🥋',color:'linear-gradient(145deg,#a62a23,#171b31)'}
+];
+
+let current='PS1';
+let filesByConsole={};
+const $=id=>document.getElementById(id);
+
+function renderConsoles(){
+$('consoleList').innerHTML=consoles.map(c=>`
+<button class="console ${c.id===current?'active':''}" onclick="chooseConsole('${c.id}')">
+<img src="${c.image}" alt="" onerror="this.outerHTML='<span class=&quot;cemoji&quot;>${c.emoji}</span>'">
+<span>${c.name}</span>
+</button>`).join('')+
+`<button class="console" onclick="alert('Mais consoles em breve!')"><span class="cemoji">＋</span>Mais Consoles</button>
+<div class="favorites"><h3>❤️ Favoritos　<small style="color:#0878f9">Ver todos →</small></h3><div class="favrow"><div class="favcover">🦊</div><span>Crash Bandicoot</span></div></div>`;
+}
+
+function renderHero(){
+const c=consoles.find(x=>x.id===current);
+$('heroName').textContent=c.name;
+$('heroDesc').textContent=c.desc;
+$('heroArt').innerHTML=`<img src="${c.image}" alt="${c.name}" onerror="this.outerHTML='<div class=&quot;fallback&quot;>${c.emoji}</div>'">`;
+$('libraryTitle').textContent='Minha biblioteca — '+c.name;
+document.querySelectorAll('.console').forEach(b=>b.classList.remove('active'));
+const index=consoles.findIndex(x=>x.id===current);
+const buttons=document.querySelectorAll('#consoleList .console');
+if(buttons[index])buttons[index].classList.add('active');
+renderFiles();
+}
+
+function chooseConsole(id){
+current=id;
+renderHero();
+openLibrary();
+}
+
+function renderFeatured(query=''){
+$('featured').innerHTML=featured.filter(g=>(g.name+' '+g.sub).toLowerCase().includes(query.toLowerCase())).map(g=>`
+<article class="game">
+<div class="cover" style="background:${g.color}"><span class="symbol">${g.emoji}</span></div>
+<strong>${g.name}${g.sub?'<br>'+g.sub:''}</strong>
+</article>`).join('')||'<p class="muted">Nenhum jogo encontrado.</p>';
+}
+
+function openLibrary(){
+$('library').classList.add('show');
+renderFiles();
+$('library').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function goHome(btn){
+$('library').classList.remove('show');
+document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+
+function renderFiles(){
+const list=$('gameList'),arr=filesByConsole[current]||[];
+list.innerHTML=arr.length?arr.map((f,i)=>`
+<div class="gamefile">
+<span>🎮 ${escapeHtml(f.name)}</span>
+<button class="launch" onclick="launchFile(${i})">Jogar / Abrir</button>
+</div>`).join(''):'<p class="muted">Nenhum jogo adicionado ainda.</p>';
+}
+
+function escapeHtml(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+$('gameFile').addEventListener('change',e=>{
+const f=e.target.files[0];
+if(!f)return;
+if(!filesByConsole[current])filesByConsole[current]=[];
+filesByConsole[current].push({name:f.name,file:f});
+renderFiles();
+e.target.value='';
+});
+
+function launchFile(i){
+const f=(filesByConsole[current]||[])[i];
+if(!f)return;
+if(current==='PSP'){
+alert('O PPSSPP será aberto. Se o Android não encaminhar este arquivo automaticamente, escolha o jogo manualmente no PPSSPP.');
+window.location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=org.ppsspp.ppsspp;end';
+}else{
+alert('A integração com o emulador de '+consoles.find(c=>c.id===current).name+' ainda será adicionada.');
+}
+}
+
+$('search').addEventListener('input',e=>renderFeatured(e.target.value));
+renderConsoles();
+renderHero();
+renderFeatured();
+</script>
 </body>
 </html>
